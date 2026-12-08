@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ✏️ GANTI: judul tab browser -->
+<title>Untuk My Love 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink-50:#fff5f8; --pink-100:#ffe4ec; --pink-200:#ffcfdd; --pink-300:#ffb3c9;
+  --pink-400:#ff8fb0; --pink-500:#f0628f; --rose-dark:#b83b66; --ink:#6b3a4c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Quicksand',sans-serif; color:var(--ink);
+  background:linear-gradient(180deg,var(--pink-50),var(--pink-100) 50%,var(--pink-50));
+  overflow-x:hidden; line-height:1.7;
+}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:700}
+.script{font-family:'Dancing Script',cursive}
+section{padding:70px 20px;max-width:980px;margin:0 auto;text-align:center}
+section h2{font-size:clamp(1.6rem,5vw,2.3rem);color:var(--rose-dark);margin-bottom:10px}
+section .sub{color:var(--pink-500);margin-bottom:34px}
+.btn{
+  background:linear-gradient(135deg,var(--pink-400),var(--pink-500)); color:#fff; border:0;
+  padding:14px 30px; border-radius:50px; font:600 1rem 'Quicksand',sans-serif; cursor:pointer;
+  box-shadow:0 8px 22px rgba(240,98,143,.35); transition:transform .2s, box-shadow .2s;
+}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--pink-500);box-shadow:0 6px 16px rgba(240,98,143,.2)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease, transform 1s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* ---------- Kelopak / hati jatuh ---------- */
+.fall{position:fixed;top:-40px;pointer-events:none;z-index:1;animation:fall linear forwards;user-select:none}
+@keyframes fall{
+  to{transform:translateY(112vh) rotate(360deg);opacity:.7}
+}
+
+/* ---------- 1. Cover ---------- */
+#cover{
+  position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 30%,#fff 0%,var(--pink-100) 55%,var(--pink-200) 100%);
+  text-align:center;padding:20px;transition:opacity 1s ease, visibility 1s;
+}
+#cover.hide{opacity:0;visibility:hidden}
+#cover .inner{position:relative;z-index:2}
+#cover h1{font-family:'Dancing Script',cursive;font-size:clamp(2.8rem,13vw,5.5rem);color:var(--rose-dark);line-height:1.1;margin-bottom:10px}
+#cover p{margin-bottom:30px;color:var(--pink-500)}
+#cover .heart-big{font-size:3.2rem;animation:beat 1.4s infinite;display:block;margin-bottom:10px}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+
+#main{display:none}
+#main.on{display:block;animation:fadein 1.2s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* ---------- Hero ---------- */
+.hero{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-family:'Dancing Script',cursive;font-size:clamp(2.6rem,11vw,5rem);color:var(--rose-dark)}
+.hero p{margin-top:8px}
+
+/* ---------- 2. Penghitung ---------- */
+.counter-main{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,5vw,2rem);color:var(--rose-dark);margin-bottom:26px}
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:0 auto}
+.counter div{background:#fff;border-radius:18px;padding:16px 4px;box-shadow:0 8px 20px rgba(240,98,143,.15)}
+.counter b{display:block;font-size:clamp(1.3rem,6vw,2rem);color:var(--pink-500);font-family:'Playfair Display',serif}
+.counter span{font-size:.75rem;opacity:.8}
+.since{margin-top:20px;font-size:.9rem;opacity:.8}
+
+/* ---------- 3. Kata manis ---------- */
+.sweet-box{
+  min-height:150px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:26px;
+  padding:30px 24px;max-width:640px;margin:0 auto;box-shadow:0 10px 30px rgba(240,98,143,.18);
+}
+#sweetText{font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,5.5vw,2.1rem);color:var(--rose-dark);transition:opacity .8s}
+#sweetText.out{opacity:0}
+#sweetText::after{content:'|';animation:blink 1s infinite;color:var(--pink-400)}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- 4. Galeri ---------- */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:700px){.gallery{grid-template-columns:repeat(3,1fr);gap:20px}}
+.gallery figure{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:3/4;background:linear-gradient(135deg,var(--pink-200),var(--pink-300));box-shadow:0 8px 22px rgba(240,98,143,.2);cursor:pointer}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;display:block}
+.gallery figure:hover img,.gallery figure:active img{transform:scale(1.12)}
+.gallery figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:26px 12px 12px;color:#fff;font-size:.9rem;
+  background:linear-gradient(transparent,rgba(184,59,102,.75));
+}
+#lightbox{position:fixed;inset:0;background:rgba(80,20,40,.85);z-index:80;display:none;align-items:center;justify-content:center;padding:20px;flex-direction:column}
+#lightbox.on{display:flex}
+#lightbox img{max-width:100%;max-height:78vh;border-radius:16px}
+#lightbox p{color:#fff;margin-top:14px}
+
+/* ---------- 5. Timeline ---------- */
+.timeline{position:relative;max-width:640px;margin:0 auto;text-align:left;padding-left:34px}
+.timeline::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:3px;background:linear-gradient(var(--pink-300),var(--pink-500));border-radius:3px}
+.tl-item{position:relative;background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:22px;box-shadow:0 8px 20px rgba(240,98,143,.15)}
+.tl-item::before{content:'💗';position:absolute;left:-34px;top:14px;font-size:1.1rem;background:var(--pink-50);border-radius:50%}
+.tl-item small{color:var(--pink-500);font-weight:600}
+.tl-item h3{font-size:1.15rem;color:var(--rose-dark);margin:2px 0 4px}
+
+/* ---------- 6. Kartu alasan ---------- */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr);gap:20px}}
+.card{perspective:900px;height:170px;cursor:pointer}
+.card .face{
+  position:absolute;inset:0;border-radius:20px;display:flex;align-items:center;justify-content:center;
+  padding:14px;backface-visibility:hidden;transition:transform .7s;box-shadow:0 8px 20px rgba(240,98,143,.2);
+}
+.card .front{background:linear-gradient(135deg,var(--pink-300),var(--pink-400));color:#fff;font-family:'Dancing Script',cursive;font-size:1.5rem}
+.card .back{background:#fff;transform:rotateY(180deg);font-size:.95rem;color:var(--ink)}
+.card-inner{position:relative;width:100%;height:100%}
+.card.flip .front{transform:rotateY(180deg)}
+.card.flip .back{transform:rotateY(0)}
+
+/* ---------- 7. Surat ---------- */
+.letter{background:#fffdf9;max-width:660px;margin:0 auto;padding:34px 24px;border-radius:10px;text-align:left;box-shadow:0 12px 34px rgba(240,98,143,.2);border-top:6px solid var(--pink-300)}
+.letter h3{font-family:'Dancing Script',cursive;font-size:1.9rem;color:var(--rose-dark);margin-bottom:16px}
+.letter p{margin-bottom:16px}
+.letter .sign{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--rose-dark);text-align:right}
+
+/* ---------- 8. Musik ---------- */
+#musicBtn{
+  position:fixed;right:16px;bottom:16px;z-index:60;width:52px;height:52px;border-radius:50%;border:0;
+  background:linear-gradient(135deg,var(--pink-400),var(--pink-500));color:#fff;font-size:1.3rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(240,98,143,.45);display:none;
+}
+#musicBtn.spin{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- 9. Kejutan ---------- */
+.modal{position:fixed;inset:0;background:rgba(80,20,40,.55);z-index:90;display:none;align-items:center;justify-content:center;padding:24px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:24px;padding:30px 24px;max-width:420px;text-align:center;animation:pop .5s}
+.modal h3{color:var(--rose-dark);margin-bottom:10px}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.confetti{position:fixed;top:-20px;z-index:95;pointer-events:none;animation:fall linear forwards}
+
+/* ---------- 10. Penutup ---------- */
+.final h2{font-family:'Dancing Script',cursive;font-size:clamp(2.2rem,9vw,3.6rem)}
+.final .row{display:flex;gap:16px;justify-content:center;align-items:center;min-height:70px;flex-wrap:wrap;margin-top:24px}
+#noBtn{position:relative}
+#yesMsg{margin-top:26px;font-size:1.15rem;color:var(--rose-dark);display:none}
+footer{padding:40px 20px 80px;text-align:center;color:var(--pink-500);font-size:.9rem}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. HALAMAN PEMBUKA ============ -->
+<div id="cover">
+  <div class="inner">
+    <span class="heart-big">💗</span>
+    <!-- ✏️ GANTI: judul pembuka -->
+    <h1>Untuk My Love</h1>
+    <!-- ✏️ GANTI: teks kecil di bawah judul -->
+    <p>Ada sesuatu kecil yang kubuat khusus untukmu…</p>
+    <button class="btn" id="openBtn">Buka kejutan 🎁</button>
+  </div>
+</div>
+
+<div id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <p class="script" style="font-size:1.6rem;color:var(--pink-500)">Hai, <span id="petName">babe</span> 💕</p>
+    <!-- ✏️ GANTI: nama pacar -->
+    <h1>Citra Zakia</h1>
+    <p>Scroll pelan-pelan ya, semuanya kutulis dari hati ↓</p>
+  </section>
+
+  <!-- ============ 2. PENGHITUNG WAKTU ============ -->
+  <section id="counter">
+    <h2 class="reveal">Waktu Kita Bersama</h2>
+    <p class="sub reveal">Setiap detiknya berharga buatku</p>
+    <div class="counter-main reveal" id="counterMain">…</div>
+    <div class="counter reveal">
+      <div><b id="cDays">0</b><span>hari</span></div>
+      <div><b id="cHours">0</b><span>jam</span></div>
+      <div><b id="cMin">0</b><span>menit</span></div>
+      <div><b id="cSec">0</b><span>detik</span></div>
+    </div>
+    <p class="since reveal">Sejak <span id="sinceText"></span> 💞</p>
+  </section>
+
+  <!-- ============ 3. KATA-KATA MANIS ============ -->
+  <section>
+    <h2 class="reveal">Sedikit Kata untukmu</h2>
+    <p class="sub reveal">Dari hati yang paling jujur</p>
+    <div class="sweet-box reveal"><p id="sweetText"></p></div>
+  </section>
+
+  <!-- ============ 4. GALERI FOTO ============ -->
+  <section id="gallery">
+    <h2 class="reveal">Galeri Kenangan</h2>
+    <p class="sub reveal">Ketuk foto untuk memperbesar</p>
+    <div class="gallery">
+      <!-- ✏️ GANTI: src = nama file foto (taruh di folder yang sama dengan index.html), alt/figcaption = keterangan -->
+      <!-- Mau tambah foto? Copy-paste satu blok <figure> di bawah. -->
+      <figure class="reveal"><img src="Foto1.jpg" alt="Kenangan 1"><figcaption>Hari yang tak terlupa 💗</figcaption></figure>
+      <figure class="reveal"><img src="Foto2.jpg" alt="Kenangan 2"><figcaption>Senyummu favoritku</figcaption></figure>
+      <figure class="reveal"><img src="Foto3.jpg" alt="Kenangan 3"><figcaption>Berdua itu cukup</figcaption></figure>
+      <figure class="reveal"><img src="Foto4.jpg" alt="Kenangan 4"><figcaption>Petualangan kecil kita</figcaption></figure>
+      <figure class="reveal"><img src="Foto5.jpg" alt="Kenangan 5"><figcaption>Tertawa bersamamu</figcaption></figure>
+      <figure class="reveal"><img src="Foto6.jpg" alt="Kenangan 6"><figcaption>Rumahku adalah kamu</figcaption></figure>
+    </div>
+  </section>
+  <div id="lightbox"><img alt=""><p></p></div>
+
+  <!-- ============ 5. TIMELINE ============ -->
+  <section id="timeline">
+    <h2 class="reveal">Perjalanan Kita</h2>
+    <p class="sub reveal">Momen-momen yang kusimpan rapi</p>
+    <div class="timeline">
+      <!-- ✏️ GANTI: tanggal (small), judul (h3), cerita (p). Tambah/hapus blok .tl-item sesukamu -->
+      <div class="tl-item reveal"><small>[Tanggal pertemuan]</small><h3>Pertama Kali Bertemu</h3><p>[Ceritakan momen pertama kali kita bertemu.]</p></div>
+      <div class="tl-item reveal"><small>[Tanggal]</small><h3>Mulai Dekat</h3><p>[Ceritakan awal kita mulai sering ngobrol.]</p></div>
+      <div class="tl-item reveal"><small>[Tanggal]</small><h3>Kencan Pertama</h3><p>[Ceritakan kencan pertama kita: ke mana, makan apa.]</p></div>
+      <div class="tl-item reveal"><small>9 Juli 2024</small><h3>Resmi Jadian 💞</h3><p>[Ceritakan hari saat kita resmi bersama.]</p></div>
+      <div class="tl-item reveal"><small>[Tanggal]</small><h3>Momen Spesial</h3><p>[Perjalanan, ulang tahun, atau kenangan favoritmu.]</p></div>
+      <div class="tl-item reveal"><small>8 Desember 2026</small><h3>Sampai Hari Ini</h3><p>Dan aku masih memilih kamu, setiap hari.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 6. ALASAN SAYANG ============ -->
+  <section id="reasons">
+    <h2 class="reveal">Alasan Aku Sayang Kamu</h2>
+    <p class="sub reveal">Ketuk kartunya satu per satu 💌</p>
+    <div class="cards">
+      <!-- ✏️ GANTI: isi alasan di .back. Tambah kartu dengan copy-paste satu blok .card -->
+      <div class="card reveal"><div class="card-inner"><div class="face front">Alasan 1</div><div class="face back">Kamu selalu bikin aku merasa tenang.</div></div></div>
+      <div class="card reveal"><div class="card-inner"><div class="face front">Alasan 2</div><div class="face back">Senyummu bisa memperbaiki hari terburukku.</div></div></div>
+      <div class="card reveal"><div class="card-inner"><div class="face front">Alasan 3</div><div class="face back">Kamu mau dengerin aku, bahkan saat ceritaku nggak penting.</div></div></div>
+      <div class="card reveal"><div class="card-inner"><div class="face front">Alasan 4</div><div class="face back">Kamu apa adanya, dan itu yang kusuka.</div></div></div>
+      <div class="card reveal"><div class="card-inner"><div class="face front">Alasan 5</div><div class="face back">Bersamamu, hal sederhana terasa istimewa.</div></div></div>
+      <div class="card reveal"><div class="card-inner"><div class="face front">Alasan 6</div><div class="face back">Kamu bikin aku pengen jadi versi terbaik diriku.</div></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 7. SURAT PANJANG ============ -->
+  <section id="letter">
+    <h2 class="reveal">Sebuah Surat</h2>
+    <p class="sub reveal">Kutulis untukmu, pelan-pelan bacanya ya</p>
+    <div class="letter">
+      <!-- ✏️ GANTI: seluruh isi surat. Tiap <p> akan muncul pelan-pelan saat di-scroll -->
+      <h3 class="reveal">Untuk Citra, babe-ku,</h3>
+      <p class="reveal">Aku nggak pandai merangkai kata seindah puisi. Tapi lewat halaman kecil ini, aku ingin bilang hal-hal yang kadang susah kuucapkan langsung.</p>
+      <p class="reveal">Sejak 9 Juli 2024, hidupku terasa lebih hangat. Hal-hal kecil seperti pesan darimu, tawamu, atau sekadar duduk di dekatmu jadi bagian favoritku.</p>
+      <p class="reveal">Terima kasih sudah sabar menghadapi aku, di hari-hari baikku maupun saat aku sedang tidak jadi versi terbaikku. Kamu membuatku belajar banyak tentang menyayangi dengan tulus.</p>
+      <p class="reveal">[Tambahkan kenangan spesial atau cerita khusus kalian di sini.]</p>
+      <p class="reveal">Aku nggak menjanjikan hidup yang sempurna. Tapi aku janji akan terus berusaha, menjaga, dan memilih kamu, hari ini dan hari-hari setelahnya.</p>
+      <p class="reveal">Terima kasih sudah jadi kamu, dan terima kasih sudah ada di hidupku.</p>
+      <p class="sign reveal">Dengan sepenuh hati,<br><!-- ✏️ GANTI: namamu -->Samuel 💗</p>
+    </div>
+  </section>
+
+  <!-- ============ 9. KEJUTAN KECIL ============ -->
+  <section id="surprise">
+    <h2 class="reveal">Satu Kejutan Kecil</h2>
+    <p class="sub reveal">Coba ketuk tombol ini…</p>
+    <button class="btn reveal" id="surpriseBtn">Jangan diklik 🤫</button>
+  </section>
+  <div class="modal" id="secretModal">
+    <div class="box">
+      <h3 class="script" style="font-size:2rem">Pesan Rahasia 💌</h3>
+      <!-- ✏️ GANTI: pesan rahasia -->
+      <p>Kamu adalah alasanku tersenyum tiap hari. Aku sayang kamu, lebih dari yang bisa kutulis di sini. 💗</p>
+      <br><button class="btn" id="closeSecret">Aku juga sayang kamu</button>
+    </div>
+  </div>
+
+  <!-- ============ 10. PENUTUP ============ -->
+  <section class="final" id="final">
+    <!-- ✏️ GANTI: pertanyaan penutup -->
+    <h2 class="reveal">Mau terus sama aku?</h2>
+    <p class="reveal">Aku menunggu jawabanmu, babe 🥺</p>
+    <div class="row reveal" id="btnRow">
+      <button class="btn" id="yesBtn">Iya 💖</button>
+      <button class="btn ghost" id="noBtn">Tidak</button>
+    </div>
+    <!-- ✏️ GANTI: pesan setelah klik "Iya" -->
+    <p id="yesMsg">Yeay! Terima kasih, sayang. Aku janji akan selalu berusaha jadi yang terbaik buatmu. I love you! 💞</p>
+  </section>
+
+  <footer>Dibuat dengan cinta, untuk Citra 💗</footer>
+</div>
+
+<!-- ============ 8. MUSIK LATAR ============ -->
+<!-- ✏️ GANTI: nama file lagu (taruh lagu.mp3 di folder yang sama) -->
+<audio id="bgm" src="Westlife%20-%20My%20Love%20(Lyrics).mp3" loop preload="auto"></audio>
+<button id="musicBtn" title="Putar/Jeda musik">🎵</button>
+
+<script>
+/* =====================  ✏️ PENGATURAN UTAMA  ===================== */
+const CONFIG = {
+  petName: "babe",                 // panggilan sayang
+  startDate: "2024-07-09",         // tanggal jadian (format TAHUN-BULAN-TANGGAL)
+  endDate: null,                   // null = hitung sampai hari ini (jalan terus). Mau dibekukan? isi "2026-12-08"
+  sinceLabel: "9 Juli 2024",       // tulisan tanggal yang ditampilkan
+  // Kata-kata manis (bergantian, boleh tambah/kurangi)
+  sweet: [
+    "Kamu itu tempat paling nyaman buat pulang.",
+    "Terima kasih sudah sabar dan tetap tinggal.",
+    "Bersamamu, hari biasa terasa spesial.",
+    "Senyummu, alasan paling sederhana kenapa aku bahagia.",
+    "Aku bersyukur Tuhan mempertemukan kita.",
+    "Nggak perlu yang mewah, cukup ada kamu.",
+    "Aku mau tumbuh bareng kamu, pelan-pelan.",
+    "Kamu bikin hal-hal berat jadi terasa ringan.",
+    "Apa pun yang terjadi, aku di sisimu.",
+    "Aku sayang kamu, hari ini dan seterusnya."
+  ]
+};
+/* ================================================================ */
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+$('#petName').textContent = CONFIG.petName;
+$('#sinceText').textContent = CONFIG.sinceLabel;
+
+/* ---- Kelopak/hati jatuh ---- */
+function spawnFall(chars, n, dur){
+  for(let i=0;i<n;i++){
+    const e=document.createElement('div');
+    e.className='fall'; e.textContent=chars[Math.floor(Math.random()*chars.length)];
+    e.style.left=Math.random()*100+'vw';
+    e.style.fontSize=(14+Math.random()*22)+'px';
+    e.style.animationDuration=(dur+Math.random()*5)+'s';
+    e.style.animationDelay=(Math.random()*4)+'s';
+    e.style.opacity=.5+Math.random()*.5;
+    $('#cover').appendChild(e);
+    setTimeout(()=>e.remove(),(dur+10)*1000);
+  }
+}
+const petals=['🌸','💗','💕','🌷','🩷'];
+spawnFall(petals,28,7);
+const petalLoop=setInterval(()=>spawnFall(petals,8,7),5000);
+
+/* ---- Buka kejutan ---- */
+const bgm=$('#bgm'), musicBtn=$('#musicBtn');
+$('#openBtn').addEventListener('click',()=>{
+  $('#cover').classList.add('hide');
+  $('#main').classList.add('on');
+  clearInterval(petalLoop);
+  musicBtn.style.display='block';
+  bgm.play().then(()=>musicBtn.classList.add('spin')).catch(()=>{});
+  startSweet();
+  window.scrollTo(0,0);
+  observe();
+});
+musicBtn.addEventListener('click',()=>{
+  if(bgm.paused){bgm.play().then(()=>musicBtn.classList.add('spin')).catch(()=>{});}
+  else{bgm.pause();musicBtn.classList.remove('spin');}
+});
+
+/* ---- Penghitung waktu ---- */
+function updateCounter(){
+  const s=new Date(CONFIG.startDate+'T00:00:00');
+  const now=CONFIG.endDate?new Date(CONFIG.endDate+'T23:59:59'):new Date();
+  let y=now.getFullYear()-s.getFullYear();
+  let m=now.getMonth()-s.getMonth();
+  let d=now.getDate()-s.getDate();
+  if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+  if(m<0){y--;m+=12;}
+  const diff=now-s;
+  $('#counterMain').textContent=`${y} tahun, ${m} bulan, ${d} hari`;
+  $('#cDays').textContent=Math.floor(diff/864e5).toLocaleString('id-ID');
+  $('#cHours').textContent=Math.floor(diff/36e5).toLocaleString('id-ID');
+  $('#cMin').textContent=Math.floor(diff/6e4).toLocaleString('id-ID');
+  $('#cSec').textContent=Math.floor(diff/1000).toLocaleString('id-ID');
+}
+updateCounter(); setInterval(updateCounter,1000);
+
+/* ---- Efek ketik kata manis ---- */
+let sweetStarted=false;
+function startSweet(){
+  if(sweetStarted)return; sweetStarted=true;
+  const el=$('#sweetText'); let i=0;
+  function type(){
+    const txt=CONFIG.sweet[i%CONFIG.sweet.length]; let c=0; el.classList.remove('out'); el.textContent='';
+    const t=setInterval(()=>{
+      el.textContent=txt.slice(0,++c);
+      if(c>=txt.length){clearInterval(t);setTimeout(()=>{el.classList.add('out');setTimeout(()=>{i++;type();},900);},2600);}
+    },55);
+  }
+  type();
+}
+
+/* ---- Reveal saat scroll ---- */
+let io;
+function observe(){
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}}),{threshold:.15});
+  $$('.reveal').forEach(el=>io.observe(el));
+}
+
+/* ---- Galeri: foto kosong tetap cantik + lightbox ---- */
+$$('.gallery img').forEach(img=>{
+  img.addEventListener('error',()=>{img.style.opacity=0;});
+  img.parentElement.addEventListener('click',()=>{
+    const lb=$('#lightbox'); lb.querySelector('img').src=img.src;
+    lb.querySelector('p').textContent=img.parentElement.querySelector('figcaption').textContent;
+    lb.classList.add('on');
+  });
+});
+$('#lightbox').addEventListener('click',()=>$('#lightbox').classList.remove('on'));
+
+/* ---- Kartu dibalik ---- */
+$$('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('flip')));
+
+/* ---- Hujan hati + konfeti ---- */
+function rain(chars,n){
+  for(let i=0;i<n;i++){
+    const e=document.createElement('div'); e.className='confetti';
+    e.textContent=chars[Math.floor(Math.random()*chars.length)];
+    e.style.left=Math.random()*100+'vw';
+    e.style.fontSize=(16+Math.random()*24)+'px';
+    e.style.animationDuration=(3+Math.random()*3)+'s';
+    e.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(e); setTimeout(()=>e.remove(),8000);
+  }
+}
+$('#surpriseBtn').addEventListener('click',()=>{
+  rain(['💗','💖','💕','🎉','✨','🌸','🩷'],60);
+  setTimeout(()=>$('#secretModal').classList.add('on'),900);
+});
+$('#closeSecret').addEventListener('click',()=>$('#secretModal').classList.remove('on'));
+
+/* ---- Tombol "Tidak" kabur ---- */
+const noBtn=$('#noBtn');
+function runAway(e){
+  if(e)e.preventDefault();
+  noBtn.style.position='fixed';
+  const w=noBtn.offsetWidth,h=noBtn.offsetHeight;
+  noBtn.style.left=Math.max(10,Math.random()*(window.innerWidth-w-20))+'px';
+  noBtn.style.top=Math.max(10,Math.random()*(window.innerHeight-h-20))+'px';
+  noBtn.style.zIndex=70;
+}
+['mouseenter','touchstart','pointerdown','click'].forEach(ev=>noBtn.addEventListener(ev,runAway,{passive:false}));
+$('#yesBtn').addEventListener('click',()=>{
+  rain(['💖','💗','💕','🎉','🌸','✨'],90);
+  $('#yesMsg').style.display='block';
+  noBtn.style.display='none';
+  $('#yesBtn').textContent='Yeay! 💞';
+});
+</script>
+</body>
+</html>
